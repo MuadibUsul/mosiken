@@ -3,7 +3,7 @@
 //   node tools/build-pages.mjs [outDir]
 //
 // The output is plain static HTML and is committed, so hosting needs no build
-// step; run this only after changing copy or page structure, then commit.
+// step; run this after changing copy or page structure.
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -16,14 +16,7 @@ const SITE = 'https://mosiken.org';
 const EMAIL = 'contact@mosiken.org';
 const GYRE = `67°48'N 12°50'E`;
 
-const PRODUCTS = [
-  { id: 'veynod', name: 'Veynod', status: 'dev', links: ['https://veynod.com', 'https://github.com/MuadibUsul/veynod'] },
-  { id: 'ancs', name: 'ANCS', status: 'dev', links: ['https://github.com/MuadibUsul/AI_Native_Creater_Studio'] },
-  { id: 'serendipity', name: 'Serendipity', status: 'research', links: [] },
-  { id: 'sheetos', name: 'SheetOS', status: 'live', links: ['https://sushiheng.com'] },
-];
-
-const PAGES = ['index.html', 'products.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html'];
+const PAGES = ['index.html', 'products.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html', 'refunds.html'];
 
 const indent = (str, n) =>
   str
@@ -46,13 +39,11 @@ function head(C, p) {
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: C.brand,
+    name: C.legalName,
     legalName: C.legalName,
     url: `${SITE}/`,
     logo: `${SITE}/assets/img/icon-512.png`,
     email: EMAIL,
-    founder: { '@type': 'Person', name: 'Chen Su' },
-    slogan: C.org.slogan,
     description: C.org.description,
   };
   const jsonLd = p.jsonLd ? `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` : '';
@@ -65,7 +56,7 @@ ${canonical}
 <meta name="theme-color" content="#EFF3F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#06090C" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="${attr(C.brand)}">
+<meta property="og:site_name" content="${attr(C.legalName)}">
 <meta property="og:locale" content="${C.ogLocale}">
 <meta property="og:title" content="${attr(C.social.title)}">
 <meta property="og:description" content="${attr(C.social.description)}">
@@ -134,7 +125,7 @@ function footer(C, p) {
   <div class="wrap">
     <div class="site-footer__top">
       <div>
-        <h2 class="label">${C.brand}</h2>
+        <h2 class="label">${C.legalName}</h2>
         <p>${U.place}</p>
         <p class="mono soft">${time}</p>
       </div>
@@ -156,7 +147,7 @@ function footer(C, p) {
       <p class="clue mono" aria-hidden="true">67°44'45&quot;N 12°45'19&quot;E</p>
     </div>
     <div class="site-footer__base mono">
-      <p>${U.rights} · <a href="${p.links}privacy.html">${U.privacy}</a> · <a href="${p.links}terms.html">${U.terms}</a></p>
+      <p>${U.rights} · <a href="/terms">${U.terms}</a> · <a href="/privacy">${U.privacy}</a> · <a href="/refunds">${U.refunds}</a></p>
       <a href="#top">${U.top} <span class="i i--down" aria-hidden="true"></span></a>
     </div>
   </div>
@@ -230,36 +221,13 @@ ${indent(title, 8)}
     </div>
   </section>
 
-  <section class="section section--tight" id="portfolio" aria-labelledby="portfolio-title">
-    <div class="wrap">
-      <div class="sheet">
-        <p class="label sheet__margin">${H.portfolioLabel}</p>
-        <div class="sheet__main">
-          <h2 class="display" id="portfolio-title" data-ink>${H.portfolioTitle}</h2>
-          <p class="lead" data-reveal>${H.portfolio}</p>
-        </div>
-      </div>
-      <div class="index" data-index>
-        <ul class="index__list">
-${PRODUCTS.map((p) => {
-  const T = C.products[p.id];
-  return `          <li>
-            <a class="row" href="products.html#${p.id}" data-scene-for="${p.id}">
-              <span class="row__status status status--${p.status}">${T.short}</span>
-              <span class="row__name">${p.name}</span>
-              <span class="row__foot">
-                <span class="row__cat label">${T.category}</span>
-                <span class="row__go i i--right" aria-hidden="true"></span>
-              </span>
-              <span class="row__scene stage" data-scene="${p.id}" aria-hidden="true"></span>
-            </a>
-          </li>`;
-}).join('\n')}
-        </ul>
-        <div class="index__viewer" aria-hidden="true">
-          <div class="stage" data-scene="veynod" data-viewer></div>
-          <p class="index__caption mono"><span data-viewer-name>Veynod</span><span data-viewer-step></span></p>
-        </div>
+  <section class="section section--tight" id="focus" aria-labelledby="focus-title">
+    <div class="wrap sheet">
+      <p class="label sheet__margin">${H.portfolioLabel}</p>
+      <div class="sheet__main">
+        <h2 class="display" id="focus-title" data-ink>${H.portfolioTitle}</h2>
+        <p class="lead" data-reveal>${H.portfolio}</p>
+        <a class="link" href="products.html" data-reveal>${H.portfolioLink} <span class="i i--right" aria-hidden="true"></span></a>
       </div>
     </div>
   </section>
@@ -278,44 +246,6 @@ ${indent(connect(C), 2)}
 </main>`;
 }
 
-function product(C, p) {
-  const T = C.products[p.id];
-  const links = p.links.length
-    ? `\n        <p class="links">\n${p.links
-        .map((href, i) => `          <a class="link" href="${href}" rel="noopener">${T.links[i]} <span class="i i--out" aria-hidden="true"></span></a>`)
-        .join('\n')}\n        </p>`
-    : '';
-  return `
-<article class="product" id="${p.id}" aria-labelledby="${p.id}-name">
-  <div class="wrap">
-    <header class="product__head">
-      <div class="product__meta">
-        <p class="label">${T.category}</p>
-        <p class="status status--${p.status}">${T.full}</p>
-      </div>
-      <h2 class="product__name" id="${p.id}-name">${p.name}</h2>${T.aka ? `\n      <p class="mono soft">${T.aka}</p>` : ''}
-    </header>
-    <div class="product__show">
-      <div class="stage" data-scene="${p.id}" data-beats="#${p.id}-steps" role="img" aria-label="${attr(T.alt)}"></div>
-      <ol class="beats" id="${p.id}-steps">
-${T.beats.map((b) => `        <li>${b}</li>`).join('\n')}
-      </ol>
-    </div>
-    <div class="product__grid">
-      <p class="lead">${T.lead}</p>
-      <div class="product__body">
-        <div class="prose">
-          <p>${T.body}</p>
-        </div>
-        <ul class="tags" aria-label="${C.ui.keywords}">
-${T.tags.map((t) => `          <li>${t}</li>`).join('\n')}
-        </ul>${links}
-      </div>
-    </div>
-  </div>
-</article>`;
-}
-
 function products(C) {
   const P = C.productsPage;
   return `
@@ -324,22 +254,12 @@ function products(C) {
     <div class="wrap sheet">
       <p class="label sheet__margin">${P.label}</p>
       <div class="sheet__main">
-        <h1 class="page-head__title">${C.home.portfolioTitle}</h1>
-        <p class="lead">${C.home.portfolio}</p>
-        <nav class="jump" aria-label="${C.ui.jumpLabel}">
-${PRODUCTS.map(
-  (p) => `          <a href="#${p.id}">
-            <span class="jump__name">${p.name}</span>
-            <span class="status status--${p.status}">${C.products[p.id].short}</span>
-          </a>`,
-).join('\n')}
-        </nav>
+        <h1 class="page-head__title">${P.heading}</h1>
+        <p class="lead">${P.lead}</p>
         <p class="soft">${P.note}</p>
       </div>
     </div>
   </header>
-
-${PRODUCTS.map((p) => indent(product(C, p), 2)).join('\n\n')}
 
   <hr class="rule">
 
@@ -411,11 +331,10 @@ ${A.principles
       <div class="sheet__main">
         <dl class="facts">
           <div><dt class="mono">${F.company}</dt><dd>${C.legalName}</dd></div>
-          <div><dt class="mono">${F.founder}</dt><dd>${F.founderValue}</dd></div>
           <div><dt class="mono">${F.hq}</dt><dd>${C.ui.place}</dd></div>
           <div><dt class="mono">${F.industry}</dt><dd>${F.industryValue}</dd></div>
-          <div><dt class="mono">${F.focus}</dt><dd>${F.focusValue}</dd></div>
-          <div><dt class="mono">${F.portfolio}</dt><dd>${PRODUCTS.map((p) => `<a class="link" href="products.html#${p.id}">${p.name}</a>`).join(', ')}</dd></div>
+          <div><dt class="mono">${F.platforms}</dt><dd>${F.platformsValue}</dd></div>
+          <div><dt class="mono">${F.web}</dt><dd><a class="link" href="${SITE}">mosiken.org</a></dd></div>
           <div><dt class="mono">${F.contact}</dt><dd><a class="link" href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
         </dl>
       </div>
@@ -459,8 +378,8 @@ ${K.topics.map(([s, label]) => `          <a href="${subject(s)}">${label} <span
       <div class="sheet__main">
         <dl class="facts">
           <div><dt class="mono">${K.facts.company}</dt><dd>${C.legalName}</dd></div>
-          <div><dt class="mono">${K.facts.founder}</dt><dd>${K.facts.founderValue}</dd></div>
           <div><dt class="mono">${K.facts.location}</dt><dd>${C.ui.place}</dd></div>
+          <div><dt class="mono">${K.facts.email}</dt><dd><a class="link" href="mailto:${EMAIL}">${EMAIL}</a></dd></div>
           <div><dt class="mono">${K.facts.time}</dt><dd><span data-clock>${C.ui.clockFallback}</span></dd></div>
           <div><dt class="mono">${K.facts.web}</dt><dd><a class="link" href="${SITE}">mosiken.org</a></dd></div>
         </dl>
@@ -555,6 +474,7 @@ const BUILD = {
   'contact.html': contact,
   'privacy.html': (C) => legalDoc(C.privacyPage),
   'terms.html': (C) => legalDoc(C.termsPage),
+  'refunds.html': (C) => legalDoc(C.refundsPage),
 };
 const META = {
   'index.html': (C) => ({ title: C.home.title, description: C.home.description, jsonLd: true, gyre: true }),
@@ -563,6 +483,7 @@ const META = {
   'contact.html': (C) => ({ title: C.contact.title, description: C.contact.description }),
   'privacy.html': (C) => ({ title: C.privacyPage.title, description: C.privacyPage.description }),
   'terms.html': (C) => ({ title: C.termsPage.title, description: C.termsPage.description }),
+  'refunds.html': (C) => ({ title: C.refundsPage.title, description: C.refundsPage.description }),
 };
 
 const written = [];
@@ -612,4 +533,4 @@ ${entries}
 `,
 );
 
-console.log(`wrote ${written.length} files to ${OUT}:\n  ${written.join('\n  ')}`);
+console.log(`wrote ${written.length} files:\n  ${written.join('\n  ')}`);

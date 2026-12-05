@@ -8,22 +8,13 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const $ = (sel, scope = document) => scope.querySelector(sel);
-const ZH = /^zh/i.test(root.lang);
-const SAY = ZH
-  ? {
-      theme: (to) => `切换到${to === 'dark' ? '深色' : '浅色'}主题`,
-      menu: '菜单',
-      close: '关闭',
-      copied: '已复制',
-      selected: '已选中，可手动复制',
-    }
-  : {
-      theme: (to) => `Switch to ${to} theme`,
-      menu: 'Menu',
-      close: 'Close',
-      copied: 'Copied',
-      selected: 'Address selected',
-    };
+const SAY = {
+  theme: (to) => `Switch to ${to} theme`,
+  menu: 'Menu',
+  close: 'Close',
+  copied: 'Copied',
+  selected: 'Address selected',
+};
 const $$ = (sel, scope = document) => [...scope.querySelectorAll(sel)];
 
 window.__mosiken = true;
@@ -102,13 +93,13 @@ function clock() {
       minute: '2-digit',
       second: '2-digit',
       hourCycle: 'h23',
-      timeZoneName: ZH ? undefined : 'short',
+      timeZoneName: 'short',
     });
   } catch {
     return;
   }
   const tick = () => {
-    const text = ZH ? `北美山区时间 ${fmt.format(new Date())}` : fmt.format(new Date());
+    const text = fmt.format(new Date());
     els.forEach((el) => {
       el.textContent = text;
     });
@@ -149,7 +140,7 @@ function ink() {
     if (typeof Intl.Segmenter === 'function') {
       parts = [...new Intl.Segmenter(root.lang || 'en', { granularity: 'word' }).segment(text)].map((p) => p.segment);
     } else {
-      parts = ZH ? [...text] : text.split(/(\s+)/);
+      parts = text.split(/(\s+)/);
     }
     el.textContent = '';
     for (const part of parts) {
@@ -194,78 +185,10 @@ function ink() {
   update();
 }
 
-/* ---------- Product scenes, and the index that follows the reader ---------- */
+/* ---------- Optional interactive stages ---------- */
 
 function scenes() {
-  const stages = mountScenes();
-  const index = $('[data-index]');
-  if (!index) return;
-
-  const viewer = stages.find((s) => s.el.matches('[data-viewer]'));
-  const rows = $$('[data-scene-for]', index);
-  const step = $('[data-viewer-step]', index);
-  const name = $('[data-viewer-name]', index);
-  const wide = matchMedia('(min-width: 60rem)');
-  const two = (n) => String(n).padStart(2, '0');
-  let active = null;
-  let held = null;
-
-  const say = (beat, scene) => {
-    if (step) step.textContent = `${two(beat + 1)} / ${two(scene.beats.length)}  ${scene.beats[beat]}`;
-  };
-
-  const choose = (row) => {
-    if (!row || row === active) return;
-    active = row;
-    rows.forEach((r) => r.classList.toggle('is-active', r === row));
-    if (name) name.textContent = $('.row__name', row).textContent;
-    if (viewer) viewer.setScene(row.dataset.sceneFor);
-  };
-
-  // The row nearest the middle of the screen is the one being read.
-  const nearest = () => {
-    const mid = window.innerHeight * 0.46;
-    let best = rows[0];
-    let gap = Infinity;
-    for (const r of rows) {
-      const b = r.getBoundingClientRect();
-      const d = Math.abs((b.top + b.bottom) / 2 - mid);
-      if (d < gap) {
-        gap = d;
-        best = r;
-      }
-    }
-    return best;
-  };
-
-  let queued = false;
-  const follow = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      queued = false;
-      if (!held && wide.matches) choose(nearest());
-    });
-  };
-
-  if (viewer) {
-    viewer.onBeat = say;
-    say(Math.max(0, viewer.beat), viewer.scene);
-  }
-  for (const r of rows) {
-    r.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'touch') return;
-      held = r;
-      choose(r);
-    });
-    r.addEventListener('pointerleave', () => {
-      held = null;
-    });
-    r.addEventListener('focus', () => choose(r));
-  }
-  window.addEventListener('scroll', follow, { passive: true });
-  window.addEventListener('resize', follow);
-  choose(nearest());
+  mountScenes();
 }
 
 /* ---------- Footer wordmark: width moves like a tide under the pointer ---------- */
@@ -454,7 +377,7 @@ copy();
 field();
 
 console.info(
-  ZH ? "%cMOSIKEN%c\n有些地名，本身就是线索。\n67°48'N 12°50'E" : "%cMOSIKEN%c\nSome place names are clues.\n67°48'N 12°50'E",
+  "%cMOSIKEN%c\nSome place names are clues.\n67°48'N 12°50'E",
   'font: 800 22px/1.6 sans-serif; letter-spacing: 0.08em',
   'font: 12px/1.6 monospace',
 );
