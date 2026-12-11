@@ -18,6 +18,15 @@ const GYRE = `67°48'N 12°50'E`;
 
 const PAGES = ['index.html', 'products.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html', 'refunds.html'];
 
+// Products, in the order they appear on the products page and the home index.
+const PRODUCTS = [
+  { id: 'veynod', name: 'Veynod' },
+  { id: 'answerprint', name: 'Answerprint' },
+  { id: 'sheetos', name: 'SheetOS' },
+  { id: 'realark', name: 'REALARK' },
+  { id: 'serendipity', name: 'Serendipity' },
+];
+
 const indent = (str, n) =>
   str
     .trim()
@@ -232,6 +241,30 @@ ${indent(title, 8)}
     </div>
   </section>
 
+  <section class="section section--tight" id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="sheet">
+        <h2 class="label sheet__margin" id="products-title">${H.productsLabel}</h2>
+        <div class="sheet__main">
+          <ul class="index__list">
+${PRODUCTS.map(
+  (p) => `            <li>
+              <a class="row" href="products.html#${p.id}">
+                <span class="row__status status status--${C.products[p.id].status}">${C.products[p.id].full}</span>
+                <span class="row__name">${p.name}</span>
+                <span class="row__foot">
+                  <span class="row__cat label">${C.products[p.id].category}</span>
+                  <span class="row__go i i--right" aria-hidden="true"></span>
+                </span>
+              </a>
+            </li>`,
+).join('\n')}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section band" aria-labelledby="mission-title" data-zone>
     <div class="wrap sheet">
       <h2 class="label sheet__margin" id="mission-title">${H.missionLabel}</h2>
@@ -246,6 +279,41 @@ ${indent(connect(C), 2)}
 </main>`;
 }
 
+function productEntry(C, p) {
+  const T = C.products[p.id];
+  const links = T.links.length
+    ? `\n        <p class="links">\n${T.links
+        .map(
+          ([label, href]) =>
+            `          <a class="link" href="${href}" rel="noopener">${label} <span class="i i--out" aria-hidden="true"></span></a>`,
+        )
+        .join('\n')}\n        </p>`
+    : '';
+  return `
+<article class="product" id="${p.id}" aria-labelledby="${p.id}-name">
+  <div class="wrap">
+    <header class="product__head">
+      <div class="product__meta">
+        <p class="label">${T.category}</p>
+        <p class="status status--${T.status}">${T.full}</p>
+      </div>
+      <h2 class="product__name" id="${p.id}-name">${p.name}</h2>
+    </header>
+    <div class="product__grid">
+      <p class="lead">${T.lead}</p>
+      <div class="product__body">
+        <div class="prose">
+          <p>${T.body}</p>
+        </div>
+        <ul class="tags" aria-label="${C.ui.keywords}">
+${T.tags.map((t) => `          <li>${t}</li>`).join('\n')}
+        </ul>${links}
+      </div>
+    </div>
+  </div>
+</article>`;
+}
+
 function products(C) {
   const P = C.productsPage;
   return `
@@ -257,11 +325,21 @@ function products(C) {
         <h1 class="page-head__title">${P.heading}</h1>
         <p class="lead">${P.lead}</p>
         <p class="soft">${P.note}</p>
+        <nav class="jump" aria-label="${C.ui.jumpLabel}">
+${PRODUCTS.map(
+  (p) => `          <a href="#${p.id}">
+            <span class="jump__name">${p.name}</span>
+            <span class="status status--${C.products[p.id].status}">${C.products[p.id].full}</span>
+          </a>`,
+).join('\n')}
+        </nav>
       </div>
     </div>
   </header>
 
   <hr class="rule">
+
+${PRODUCTS.map((p) => indent(productEntry(C, p), 2)).join('\n\n')}
 
 ${indent(connect(C), 2)}
 </main>`;

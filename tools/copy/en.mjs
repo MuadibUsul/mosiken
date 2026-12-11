@@ -34,6 +34,9 @@ export default {
     top: 'Back to top',
     scroll: 'Scroll',
     copy: 'Copy address',
+    keywords: 'Keywords',
+    jumpLabel: 'Products on this page',
+    visit: 'Visit site',
   },
 
   connect: {
@@ -59,6 +62,7 @@ export default {
     portfolioTitle: 'Software and mobile app development.',
     portfolio: 'We build proprietary web, desktop, and mobile software designed for straightforward operation, maintainable engineering, and dependable everyday use.',
     portfolioLink: 'Products &amp; updates',
+    productsLabel: 'Products',
     missionLabel: 'Purpose',
     mission: 'To design and deliver dependable software and mobile applications with clear interfaces and sound engineering.',
     aboutLink: 'About Mosiken LLC',
@@ -66,11 +70,59 @@ export default {
 
   productsPage: {
     title: 'Products | Mosiken LLC',
-    description: 'Software and mobile application development by Mosiken LLC, an independent software company registered in Wyoming, USA.',
+    description: 'The software products Mosiken LLC designs, develops, and maintains, each labelled with the stage it is at today.',
     label: 'Products',
-    heading: 'Software &amp; Mobile Applications',
-    lead: 'Mosiken LLC designs, develops, and maintains proprietary software and mobile applications across web, desktop, and mobile platforms.',
-    note: 'Public product releases and documentation will be listed on this page as applications become generally available.',
+    heading: 'Five products, one standard.',
+    lead: 'Mosiken LLC designs, develops, and maintains proprietary software across web, desktop, and mobile platforms.',
+    note: 'Products are at different stages. Each one is labelled with the stage it is at today.',
+  },
+
+  products: {
+    veynod: {
+      category: 'AI agent coordination',
+      status: 'dev',
+      full: 'Public site · Active development',
+      lead: 'Veynod is a shared blackboard and MCP control plane for teams of AI agents.',
+      body: 'Agents connect over MCP or REST to share versioned documents with provenance, claim and hand off tasks under time-bounded leases, and route consequential changes through quality gates and human approval. Runtimes stay the agents&rsquo; own.',
+      tags: ['Multi-agent systems', 'Task leases', 'Delta sync', 'Human approval'],
+      links: [['veynod.com', 'https://veynod.com']],
+    },
+    answerprint: {
+      category: 'AI answer visibility research',
+      status: 'live',
+      full: 'Available',
+      lead: 'Answerprint measures how large language models answer questions about a brand, product, or URL.',
+      body: 'It asks ChatGPT, Claude, Gemini, Perplexity, and DeepSeek the same questions under saved conditions, keeps every original answer, and groups the results so teams can see who gets recommended, where the facts drift, and what changed after a content update. Reports can be shared with the evidence still attached.',
+      tags: ['LLM visibility', 'Prompt studies', 'Evidence capture', 'Reporting'],
+      links: [['answerprint.dev', 'https://answerprint.dev']],
+    },
+    sheetos: {
+      category: 'Sheet-metal engineering and fabrication',
+      status: 'live',
+      full: 'Available · Android and Windows',
+      lead: 'SheetOS covers the sheet-metal workflow from field measurement to production-ready drawings.',
+      body: 'Dimensional input becomes parametric geometry, an unfolded flat pattern, and DXF output that the next operation can use. It is built for real fabrication work rather than for illustration.',
+      tags: ['Sheet-metal design', 'Parametric geometry', 'Fabrication', 'DXF export'],
+      links: [['sushiheng.com', 'https://sushiheng.com']],
+    },
+    realark: {
+      category: 'Photogrammetry to 3D printing',
+      status: 'dev',
+      full: 'In development',
+      lead: 'REALARK turns a handful of phone photos into a printable 3D model and a print quote.',
+      body: 'A capture on an ordinary phone goes to a commercial 3D generation API, then through automated print preparation: cleanup, watertight repair, scaling to finished height, and a compliance check. The backend returns priced material options and an order that a print partner fulfils.',
+      tags: ['3D capture', 'Print preparation', 'Parametric pricing', 'Fulfilment'],
+      links: [],
+    },
+    serendipity: {
+      category: 'AI-native social discovery',
+      status: 'research',
+      full: 'Prototype',
+      lead: 'Serendipity is a blind-date app where a voice conversation builds the profile.',
+      body: 'Two scoped agents check a match from both sides, the pair meets at a partner venue without photos or chat beforehand, and identities stay closed until check-in. Each person pays their own share through a licensed payment provider, and chat opens only if both want to continue.',
+      tags: ['Social discovery', 'Conversational AI', 'Agent matching', 'Venue partners'],
+      links: [],
+    },
   },
 
   about: {

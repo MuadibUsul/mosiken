@@ -10,7 +10,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Products | Mosiken LLC</title>
-  <meta name="description" content="Software and mobile application development by Mosiken LLC, an independent software company registered in Wyoming, USA.">
+  <meta name="description" content="The software products Mosiken LLC designs, develops, and maintains, each labelled with the stage it is at today.">
   <link rel="canonical" href="https://mosiken.org/products.html">
   <meta name="theme-color" content="#EFF3F2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#06090C" media="(prefers-color-scheme: dark)">
@@ -72,14 +72,175 @@
       <div class="wrap sheet">
         <p class="label sheet__margin">Products</p>
         <div class="sheet__main">
-          <h1 class="page-head__title">Software &amp; Mobile Applications</h1>
-          <p class="lead">Mosiken LLC designs, develops, and maintains proprietary software and mobile applications across web, desktop, and mobile platforms.</p>
-          <p class="soft">Public product releases and documentation will be listed on this page as applications become generally available.</p>
+          <h1 class="page-head__title">Five products, one standard.</h1>
+          <p class="lead">Mosiken LLC designs, develops, and maintains proprietary software across web, desktop, and mobile platforms.</p>
+          <p class="soft">Products are at different stages. Each one is labelled with the stage it is at today.</p>
+          <nav class="jump" aria-label="Products on this page">
+            <a href="#veynod">
+              <span class="jump__name">Veynod</span>
+              <span class="status status--dev">Public site · Active development</span>
+            </a>
+            <a href="#answerprint">
+              <span class="jump__name">Answerprint</span>
+              <span class="status status--live">Available</span>
+            </a>
+            <a href="#sheetos">
+              <span class="jump__name">SheetOS</span>
+              <span class="status status--live">Available · Android and Windows</span>
+            </a>
+            <a href="#realark">
+              <span class="jump__name">REALARK</span>
+              <span class="status status--dev">In development</span>
+            </a>
+            <a href="#serendipity">
+              <span class="jump__name">Serendipity</span>
+              <span class="status status--research">Prototype</span>
+            </a>
+          </nav>
         </div>
       </div>
     </header>
 
     <hr class="rule">
+
+    <article class="product" id="veynod" aria-labelledby="veynod-name">
+      <div class="wrap">
+        <header class="product__head">
+          <div class="product__meta">
+            <p class="label">AI agent coordination</p>
+            <p class="status status--dev">Public site · Active development</p>
+          </div>
+          <h2 class="product__name" id="veynod-name">Veynod</h2>
+        </header>
+        <div class="product__grid">
+          <p class="lead">Veynod is a shared blackboard and MCP control plane for teams of AI agents.</p>
+          <div class="product__body">
+            <div class="prose">
+              <p>Agents connect over MCP or REST to share versioned documents with provenance, claim and hand off tasks under time-bounded leases, and route consequential changes through quality gates and human approval. Runtimes stay the agents&rsquo; own.</p>
+            </div>
+            <ul class="tags" aria-label="Keywords">
+              <li>Multi-agent systems</li>
+              <li>Task leases</li>
+              <li>Delta sync</li>
+              <li>Human approval</li>
+            </ul>
+            <p class="links">
+              <a class="link" href="https://veynod.com" rel="noopener">veynod.com <span class="i i--out" aria-hidden="true"></span></a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="product" id="answerprint" aria-labelledby="answerprint-name">
+      <div class="wrap">
+        <header class="product__head">
+          <div class="product__meta">
+            <p class="label">AI answer visibility research</p>
+            <p class="status status--live">Available</p>
+          </div>
+          <h2 class="product__name" id="answerprint-name">Answerprint</h2>
+        </header>
+        <div class="product__grid">
+          <p class="lead">Answerprint measures how large language models answer questions about a brand, product, or URL.</p>
+          <div class="product__body">
+            <div class="prose">
+              <p>It asks ChatGPT, Claude, Gemini, Perplexity, and DeepSeek the same questions under saved conditions, keeps every original answer, and groups the results so teams can see who gets recommended, where the facts drift, and what changed after a content update. Reports can be shared with the evidence still attached.</p>
+            </div>
+            <ul class="tags" aria-label="Keywords">
+              <li>LLM visibility</li>
+              <li>Prompt studies</li>
+              <li>Evidence capture</li>
+              <li>Reporting</li>
+            </ul>
+            <p class="links">
+              <a class="link" href="https://answerprint.dev" rel="noopener">answerprint.dev <span class="i i--out" aria-hidden="true"></span></a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="product" id="sheetos" aria-labelledby="sheetos-name">
+      <div class="wrap">
+        <header class="product__head">
+          <div class="product__meta">
+            <p class="label">Sheet-metal engineering and fabrication</p>
+            <p class="status status--live">Available · Android and Windows</p>
+          </div>
+          <h2 class="product__name" id="sheetos-name">SheetOS</h2>
+        </header>
+        <div class="product__grid">
+          <p class="lead">SheetOS covers the sheet-metal workflow from field measurement to production-ready drawings.</p>
+          <div class="product__body">
+            <div class="prose">
+              <p>Dimensional input becomes parametric geometry, an unfolded flat pattern, and DXF output that the next operation can use. It is built for real fabrication work rather than for illustration.</p>
+            </div>
+            <ul class="tags" aria-label="Keywords">
+              <li>Sheet-metal design</li>
+              <li>Parametric geometry</li>
+              <li>Fabrication</li>
+              <li>DXF export</li>
+            </ul>
+            <p class="links">
+              <a class="link" href="https://sushiheng.com" rel="noopener">sushiheng.com <span class="i i--out" aria-hidden="true"></span></a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="product" id="realark" aria-labelledby="realark-name">
+      <div class="wrap">
+        <header class="product__head">
+          <div class="product__meta">
+            <p class="label">Photogrammetry to 3D printing</p>
+            <p class="status status--dev">In development</p>
+          </div>
+          <h2 class="product__name" id="realark-name">REALARK</h2>
+        </header>
+        <div class="product__grid">
+          <p class="lead">REALARK turns a handful of phone photos into a printable 3D model and a print quote.</p>
+          <div class="product__body">
+            <div class="prose">
+              <p>A capture on an ordinary phone goes to a commercial 3D generation API, then through automated print preparation: cleanup, watertight repair, scaling to finished height, and a compliance check. The backend returns priced material options and an order that a print partner fulfils.</p>
+            </div>
+            <ul class="tags" aria-label="Keywords">
+              <li>3D capture</li>
+              <li>Print preparation</li>
+              <li>Parametric pricing</li>
+              <li>Fulfilment</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="product" id="serendipity" aria-labelledby="serendipity-name">
+      <div class="wrap">
+        <header class="product__head">
+          <div class="product__meta">
+            <p class="label">AI-native social discovery</p>
+            <p class="status status--research">Prototype</p>
+          </div>
+          <h2 class="product__name" id="serendipity-name">Serendipity</h2>
+        </header>
+        <div class="product__grid">
+          <p class="lead">Serendipity is a blind-date app where a voice conversation builds the profile.</p>
+          <div class="product__body">
+            <div class="prose">
+              <p>Two scoped agents check a match from both sides, the pair meets at a partner venue without photos or chat beforehand, and identities stay closed until check-in. Each person pays their own share through a licensed payment provider, and chat opens only if both want to continue.</p>
+            </div>
+            <ul class="tags" aria-label="Keywords">
+              <li>Social discovery</li>
+              <li>Conversational AI</li>
+              <li>Agent matching</li>
+              <li>Venue partners</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
 
     <section class="section" aria-labelledby="connect-title">
       <div class="wrap sheet">
