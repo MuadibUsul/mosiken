@@ -80,8 +80,8 @@ export default {
   products: {
     veynod: {
       category: 'AI agent coordination',
-      status: 'dev',
-      full: 'Public site · Active development',
+      status: 'live',
+      full: 'Available',
       lead: 'Veynod is a shared blackboard and MCP control plane for teams of AI agents.',
       body: 'Agents connect over MCP or REST to share versioned documents with provenance, claim and hand off tasks under time-bounded leases, and route consequential changes through quality gates and human approval. Runtimes stay the agents&rsquo; own.',
       tags: ['Multi-agent systems', 'Task leases', 'Delta sync', 'Human approval'],
