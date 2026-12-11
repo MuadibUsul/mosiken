@@ -85,6 +85,8 @@ export default {
       lead: 'Veynod is a shared blackboard and MCP control plane for teams of AI agents.',
       body: 'Agents connect over MCP or REST to share versioned documents with provenance, claim and hand off tasks under time-bounded leases, and route consequential changes through quality gates and human approval. Runtimes stay the agents&rsquo; own.',
       tags: ['Multi-agent systems', 'Task leases', 'Delta sync', 'Human approval'],
+      beats: ['Tasks', 'Agent execution', 'Review', 'Human decision'],
+      alt: 'Animated diagram: tasks cross a shared board from agent execution to review, and a person is called on only at the final decision.',
       links: [['veynod.com', 'https://veynod.com']],
     },
     answerprint: {
@@ -94,6 +96,8 @@ export default {
       lead: 'Answerprint measures how large language models answer questions about a brand, product, or URL.',
       body: 'It asks ChatGPT, Claude, Gemini, Perplexity, and DeepSeek the same questions under saved conditions, keeps every original answer, and groups the results so teams can see who gets recommended, where the facts drift, and what changed after a content update. Reports can be shared with the evidence still attached.',
       tags: ['LLM visibility', 'Prompt studies', 'Evidence capture', 'Reporting'],
+      beats: ['One question', 'Every model answers', 'Compare and keep the evidence'],
+      alt: 'Animated diagram: one question is put to five models, each answer is marked as mentioning the subject or missing it, and every answer is collected into one evidence sheet.',
       links: [['answerprint.dev', 'https://answerprint.dev']],
     },
     sheetos: {
@@ -103,6 +107,8 @@ export default {
       lead: 'SheetOS covers the sheet-metal workflow from field measurement to production-ready drawings.',
       body: 'Dimensional input becomes parametric geometry, an unfolded flat pattern, and DXF output that the next operation can use. It is built for real fabrication work rather than for illustration.',
       tags: ['Sheet-metal design', 'Parametric geometry', 'Fabrication', 'DXF export'],
+      beats: ['Field measurements', 'Parametric calculation', 'Unfolded geometry', 'DXF output'],
+      alt: 'Animated diagram: a cone is measured, its flat pattern is calculated and unfolded, and the outline is handed over as a DXF drawing. Move the pointer over it to change the dimensions.',
       links: [['sushiheng.com', 'https://sushiheng.com']],
     },
     realark: {
@@ -112,6 +118,8 @@ export default {
       lead: 'REALARK turns a handful of phone photos into a printable 3D model and a print quote.',
       body: 'A capture on an ordinary phone goes to a commercial 3D generation API, then through automated print preparation: cleanup, watertight repair, scaling to finished height, and a compliance check. The backend returns priced material options and an order that a print partner fulfils.',
       tags: ['3D capture', 'Print preparation', 'Parametric pricing', 'Fulfilment'],
+      beats: ['Capture on a phone', 'Generate and repair for print', 'Choose a material, order'],
+      alt: 'Animated diagram: three phone photos become one solid model, a repair pass cleans its surface, a material is picked, and the work order leaves as a parcel.',
       links: [],
     },
     serendipity: {
@@ -121,6 +129,8 @@ export default {
       lead: 'Serendipity is a blind-date app where a voice conversation builds the profile.',
       body: 'Two scoped agents check a match from both sides, the pair meets at a partner venue without photos or chat beforehand, and identities stay closed until check-in. Each person pays their own share through a licensed payment provider, and chat opens only if both want to continue.',
       tags: ['Social discovery', 'Conversational AI', 'Agent matching', 'Venue partners'],
+      beats: ['Conversational onboarding', 'Preference modeling', 'Agent-assisted matching', 'Your choice'],
+      alt: 'Animated diagram: a conversation becomes a private preference model, an agent compares it with others, and a suggested connection waits for the person to choose.',
       links: [],
     },
   },

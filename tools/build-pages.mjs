@@ -297,8 +297,14 @@ function productEntry(C, p) {
         <p class="label">${T.category}</p>
         <p class="status status--${T.status}">${T.full}</p>
       </div>
-      <h2 class="product__name" id="${p.id}-name">${p.name}</h2>
+      <h2 class="product__name" id="${p.id}-name" style="--n:${p.name.length}">${p.name}</h2>
     </header>
+    <div class="product__show">
+      <div class="stage" data-scene="${p.id}" data-beats="#${p.id}-steps" role="img" aria-label="${attr(T.alt)}"></div>
+      <ol class="beats" id="${p.id}-steps">
+${T.beats.map((b) => `        <li>${b}</li>`).join('\n')}
+      </ol>
+    </div>
     <div class="product__grid">
       <p class="lead">${T.lead}</p>
       <div class="product__body">

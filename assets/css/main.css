@@ -1182,7 +1182,8 @@ html:not(.js) .index__viewer {
 }
 
 .product__name {
-  font-size: min(18.6vw, 17rem);
+  /* Longer names shrink so they still fit a phone: --n is the character count. */
+  font-size: min(calc(185vw / var(--n, 8)), 17rem);
   font-weight: 800;
   font-stretch: 62%;
   line-height: 0.78;
