@@ -3,8 +3,8 @@
 > Independent software company registered in Wyoming, USA (30 N Gould St Ste R, Sheridan, WY 82801). Mosiken LLC designs, develops, and maintains proprietary software and mobile applications across web, desktop, and mobile platforms.
 
 - Official Website: https://mosiken.org/
-- Products Portfolio: https://mosiken.org/products.html
-- Company Profile: https://mosiken.org/about.html
+- Products Portfolio: https://mosiken.org/products
+- Company Profile: https://mosiken.org/about
 - Contact: mailto:contact@mosiken.org
 
 ## Live Software Products
