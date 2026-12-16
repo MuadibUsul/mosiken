@@ -98,7 +98,12 @@ export default {
       tags: ['LLM visibility', 'Prompt studies', 'Evidence capture', 'Reporting'],
       beats: ['One question', 'Every model answers', 'Compare and keep the evidence'],
       alt: 'Animated diagram: one question is put to five models, each answer is marked as mentioning the subject or missing it, and every answer is collected into one evidence sheet.',
-      links: [['answerprint.dev', 'https://answerprint.dev']],
+      links: [
+        ['answerprint.dev', 'https://answerprint.dev'],
+        ['Methodology', 'https://answerprint.dev/en/methodology'],
+        ['Sample benchmark', 'https://answerprint.dev/en/benchmarks/sample'],
+        ['Open AEO handbook', 'https://muadibusul.github.io/aeo-answer-observability-handbook/'],
+      ],
     },
     sheetos: {
       category: 'Sheet-metal engineering and fabrication',
@@ -143,7 +148,7 @@ export default {
     lead: 'Mosiken LLC is an independent software company registered in Wyoming, USA, focused on software and mobile application development.',
     companyLabel: 'Company',
     company: [
-      '<strong>Mosiken LLC is an independent software company registered in Wyoming, USA.</strong> We design, engineer, and maintain software and mobile applications across web, desktop, and mobile platforms.',
+      '<strong>Mosiken LLC is an independent software company registered in Wyoming, USA.</strong> We design, engineer, and maintain software and mobile applications across web, desktop, and mobile platforms — including <a class="link" href="https://veynod.com" rel="noopener">Veynod</a>, <a class="link" href="https://answerprint.dev" rel="noopener">Answerprint</a>, and <a class="link" href="https://sushiheng.com" rel="noopener">SheetOS</a>.',
       'Our work covers product definition, interface design, application engineering, testing, and ongoing maintenance, with an emphasis on practical utility and reliable performance.',
     ],
     portfolioLink: 'View products page',

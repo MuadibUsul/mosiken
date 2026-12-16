@@ -42,20 +42,101 @@ const url = (file) => `${SITE}/${file === 'index.html' ? '' : file}`;
 const THEME_BOOT =
   "(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mosiken-theme');if(t==='dark'||t==='light')d.dataset.theme=t}catch(e){}if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-reveal');setTimeout(function(){if(!window.__mosiken)d.classList.remove('js-reveal')},4000)}})();";
 
-function head(C, p) {
-  const self = url(p.file);
-  const canonical = p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${self}">`;
-  const ld = {
-    '@context': 'https://schema.org',
+function buildJsonLd(C, kind) {
+  const orgId = `${SITE}/#organization`;
+  const liveApps = PRODUCTS.filter((prod) => C.products[prod.id].links.length > 0).map((prod) => {
+    const entry = C.products[prod.id];
+    return {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE}/products.html#${prod.id}`,
+      name: prod.name,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: prod.id === 'sheetos' ? 'Android, Windows' : 'Web',
+      url: entry.links[0][1],
+      description: entry.lead,
+      publisher: { '@id': orgId },
+    };
+  });
+
+  const org = {
     '@type': 'Organization',
+    '@id': orgId,
     name: C.legalName,
     legalName: C.legalName,
     url: `${SITE}/`,
     logo: `${SITE}/assets/img/icon-512.png`,
     email: EMAIL,
     description: C.org.description,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '30 N Gould St Ste R',
+      addressLocality: 'Sheridan',
+      addressRegion: 'WY',
+      postalCode: '82801',
+      addressCountry: 'US',
+    },
+    sameAs: [
+      'https://github.com/MuadibUsul/mosiken',
+      'https://answerprint.dev',
+      'https://veynod.com',
+      'https://sushiheng.com',
+    ],
+    makesOffer: liveApps.map((app) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'SoftwareApplication',
+        name: app.name,
+        url: app.url,
+        description: app.description,
+      },
+    })),
   };
-  const jsonLd = p.jsonLd ? `\n<script type="application/ld+json">${JSON.stringify(ld)}</script>` : '';
+
+  if (kind === 'products') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        org,
+        {
+          '@type': 'CollectionPage',
+          '@id': `${SITE}/products.html#webpage`,
+          url: `${SITE}/products.html`,
+          name: C.productsPage.title,
+          description: C.productsPage.description,
+          isPartOf: { '@id': `${SITE}/#website` },
+          about: { '@id': orgId },
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: liveApps.map((app, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              item: app,
+            })),
+          },
+        },
+      ],
+    };
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      org,
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE}/#website`,
+        url: `${SITE}/`,
+        name: C.legalName,
+        publisher: { '@id': orgId },
+      },
+    ],
+  };
+}
+
+function head(C, p) {
+  const self = url(p.file);
+  const canonical = p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${self}">`;
+  const jsonLd = p.jsonLd ? `\n<script type="application/ld+json">${JSON.stringify(buildJsonLd(C, p.jsonLd))}</script>` : '';
   return `
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -260,6 +341,14 @@ ${PRODUCTS.map(
             </li>`,
 ).join('\n')}
           </ul>
+          <p class="links" data-reveal>
+${PRODUCTS.filter((p) => C.products[p.id].links.length > 0)
+  .map((p) => {
+    const [domain, href] = C.products[p.id].links[0];
+    return `            <a class="link" href="${href}" rel="noopener">${p.name} · ${domain} <span class="i i--out" aria-hidden="true"></span></a>`;
+  })
+  .join('\n')}
+          </p>
         </div>
       </div>
     </div>
@@ -561,9 +650,9 @@ const BUILD = {
   'refunds.html': (C) => legalDoc(C.refundsPage),
 };
 const META = {
-  'index.html': (C) => ({ title: C.home.title, description: C.home.description, jsonLd: true, gyre: true }),
-  'products.html': (C) => ({ title: C.productsPage.title, description: C.productsPage.description }),
-  'about.html': (C) => ({ title: C.about.title, description: C.about.description }),
+  'index.html': (C) => ({ title: C.home.title, description: C.home.description, jsonLd: 'home', gyre: true }),
+  'products.html': (C) => ({ title: C.productsPage.title, description: C.productsPage.description, jsonLd: 'products' }),
+  'about.html': (C) => ({ title: C.about.title, description: C.about.description, jsonLd: 'about' }),
   'contact.html': (C) => ({ title: C.contact.title, description: C.contact.description }),
   'privacy.html': (C) => ({ title: C.privacyPage.title, description: C.privacyPage.description }),
   'terms.html': (C) => ({ title: C.termsPage.title, description: C.termsPage.description }),

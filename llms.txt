@@ -1,0 +1,19 @@
+# Mosiken LLC
+
+> Independent software company registered in Wyoming, USA (30 N Gould St Ste R, Sheridan, WY 82801). Mosiken LLC designs, develops, and maintains proprietary software and mobile applications across web, desktop, and mobile platforms.
+
+- Official Website: https://mosiken.org/
+- Products Portfolio: https://mosiken.org/products.html
+- Company Profile: https://mosiken.org/about.html
+- Contact: mailto:contact@mosiken.org
+
+## Live Software Products
+
+- [Answerprint](https://answerprint.dev): AI answer observability, multi-tier LLM cognition audits, citation verification, and Answer Engine Optimization (AEO) platform across ChatGPT, Claude, Gemini, Perplexity, and DeepSeek.
+  - Methodology: https://answerprint.dev/en/methodology
+  - Live Sample Benchmark: https://answerprint.dev/en/benchmarks/sample
+  - Product & Pricing: https://answerprint.dev/en/product · https://answerprint.dev/en/pricing
+  - LLM Index: https://answerprint.dev/llms.txt · https://answerprint.dev/llms-full.txt
+  - Open Engineering Reference: https://muadibusul.github.io/aeo-answer-observability-handbook/
+- [Veynod](https://veynod.com): Shared blackboard and MCP control plane for teams of AI agents with task leases, provenance, and human approval gates.
+- [SheetOS / SheetMetal OS](https://sushiheng.com): Parametric sheet-metal flat pattern unfolding, HVAC insulation jacketing geometry, and 1:1 CNC R12 DXF output for Android and Windows (Chinese metric edition: https://sheetos.cn).
