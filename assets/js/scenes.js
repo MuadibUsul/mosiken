@@ -61,6 +61,14 @@ const WORDS = ZH
         compatible: '合拍',
         choice: '由你决定',
       },
+      cdl: {
+        beats: ['49 CFR 真题', '双针气压模拟', '记忆曲线错题', '一次通关'],
+        psi: '气压 PSI',
+        cutout: '125 切断',
+        alarm: '60 报警',
+        gov: '49 CFR · .GOV 核验',
+        curve: '艾宾浩斯 4 阶记忆',
+      },
       sheetos: {
         beats: ['现场测量', '参数计算', '展开放样', '导出 DXF'],
         flat: '展开图',
@@ -101,6 +109,14 @@ const WORDS = ZH
         agent: 'Agent',
         compatible: 'Compatible',
         choice: 'Your choice',
+      },
+      cdl: {
+        beats: ['49 CFR short-form bank', 'Dual-air PSI check', 'Ebbinghaus mistake curve', 'DMV pass readiness'],
+        psi: 'PRIMARY AIR · PSI',
+        cutout: '125 CUT-OUT',
+        alarm: '60 LOW AIR',
+        gov: '1,101 QS · 49 CFR VERIFIED',
+        curve: '4-STAGE MEMORY CURVE',
       },
       sheetos: {
         beats: ['Field measurements', 'Parametric calculation', 'Unfolded geometry', 'DXF output'],
@@ -799,7 +815,106 @@ const sheetos = {
   },
 };
 
-const SCENES = { veynod, answerprint, realark, sheetos, serendipity };
+const cdl = {
+  duration: 14,
+  still: 8.5,
+  beats: WORDS.cdl.beats,
+  beatAt: (t) => (t < 3.4 ? 0 : t < 7.2 ? 1 : t < 10.6 ? 2 : 3),
+  draw(g, t) {
+    const { c } = g;
+    const W = WORDS.cdl;
+    const gx = g.compact ? 240 : 255;
+    const gy = g.compact ? 205 : 225;
+    const gr = g.compact ? 118 : 132;
+
+    // Dial outer ring & ticks (0..150 PSI)
+    g.circle(gx, gy, gr, { fill: c.paper, fillAlpha: 0.7, width: 1.8 });
+    g.circle(gx, gy, gr - 12, { alpha: 0.22 });
+    for (let p = 0; p <= 150; p += 15) {
+      const a = (-225 + (p / 150) * 270) * (Math.PI / 180);
+      const r0 = p % 30 === 0 ? gr - 22 : gr - 14;
+      g.line(gx + Math.cos(a) * r0, gy + Math.sin(a) * r0, gx + Math.cos(a) * (gr - 4), gy + Math.sin(a) * (gr - 4), {
+        width: p % 30 === 0 ? 1.8 : 1,
+        alpha: p % 30 === 0 ? 0.85 : 0.35,
+      });
+      if (p % 30 === 0) {
+        g.text(String(p), gx + Math.cos(a) * (gr - 36), gy + Math.sin(a) * (gr - 36) + 3.5, {
+          align: 'center',
+          size: 9.5,
+          color: p <= 60 ? c.signal : c.ink,
+        });
+      }
+    }
+    // 0-60 PSI warning arc
+    g.arc(gx, gy, gr - 6, (-225 * Math.PI) / 180, (-117 * Math.PI) / 180, { stroke: c.signal, width: 3.2 });
+
+    // Live PSI trajectory: build to 125 -> hold leak check -> test 60 PSI alarm -> recover 125
+    let psi = 115;
+    if (t < 3.4) psi = lerp(75, 125, easeOut(seg(t, 0.2, 2.8)));
+    else if (t < 7.2) psi = lerp(125, 58, easeIO(seg(t, 3.8, 6.4)));
+    else if (t < 10.6) psi = lerp(58, 124, easeOut(seg(t, 7.5, 9.8)));
+    else psi = 125;
+    if (g.pointer.active) psi = lerp(25, 140, g.pointer.x);
+
+    const ang = (-225 + (psi / 150) * 270) * (Math.PI / 180);
+    const low = psi <= 60.5;
+    g.line(gx, gy, gx + Math.cos(ang) * (gr - 30), gy + Math.sin(ang) * (gr - 30), {
+      stroke: low ? c.signal : c.ink,
+      width: 2.8,
+    });
+    g.circle(gx, gy, 6, { fill: low ? c.signal : c.ink, stroke: false });
+    g.text(`${Math.round(psi)} PSI`, gx, gy + 44, {
+      align: 'center',
+      size: 14,
+      weight: 700,
+      color: low ? c.signal : c.ink,
+    });
+    g.text(low ? W.alarm : W.cutout, gx, gy + 62, {
+      align: 'center',
+      size: 9.5,
+      color: low ? c.signal : c.soft,
+    });
+
+    // Right side (or bottom on compact): 4-stage Ebbinghaus curve & 49 CFR status cards
+    const rx = g.compact ? 52 : 445;
+    const ry = g.compact ? 355 : 108;
+    const rw = g.compact ? 376 : 305;
+    g.text(W.gov, rx, ry, { color: c.ink, size: 10 });
+    g.line(rx, ry + 10, rx + rw, ry + 10, { alpha: 0.35 });
+
+    const stages = ['NOW', '+30M', '+12H', '+2D'];
+    const sw = (rw - 24) / 4;
+    const activeStage = Math.min(3, Math.floor(seg(t, 6.8, 12.6) * 4));
+    stages.forEach((st, i) => {
+      const sx = rx + i * (sw + 8);
+      const sy = ry + 26;
+      const done = t >= 7.2 && i <= activeStage;
+      g.rect(sx, sy, sw, g.compact ? 44 : 58, {
+        fill: done ? c.signal : c.paper,
+        fillAlpha: done ? 0.14 : 0.5,
+        stroke: done ? c.signal : c.ink,
+        alpha: done ? 1 : 0.35,
+      });
+      g.text(st, sx + sw / 2, sy + (g.compact ? 27 : 34), {
+        align: 'center',
+        size: 10,
+        color: done ? c.signal : c.ink,
+        weight: done ? 700 : 400,
+      });
+    });
+
+    if (!g.compact) {
+      g.text(W.curve, rx, ry + 112, { size: 9.5 });
+      // Readiness meter bar climbing to 99%
+      const pct = Math.round(lerp(72, 99, easeOut(seg(t, 8.0, 12.8))));
+      g.rect(rx, ry + 128, rw, 22, { alpha: 0.35 });
+      g.rect(rx, ry + 128, (rw * pct) / 100, 22, { fill: c.signal, fillAlpha: 0.22, stroke: c.signal });
+      g.text(`DMV PASS READINESS · ${pct}%`, rx + 10, ry + 143, { size: 9.5, color: c.ink, weight: 600 });
+    }
+  },
+};
+
+const SCENES = { cdl, veynod, answerprint, realark, sheetos, serendipity };
 
 /* ---------- Stage: one canvas, one scene, running only while it is on screen ---------- */
 

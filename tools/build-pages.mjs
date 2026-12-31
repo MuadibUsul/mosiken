@@ -18,8 +18,10 @@ const GYRE = `67°48'N 12°50'E`;
 
 const PAGES = ['index.html', 'products.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html', 'refunds.html'];
 
-// Products, in the order they appear on the products page and the home index.
+// Extensible *.mosiken.org & flagship product roster.
+// To add any future <prefix>.mosiken.org app, add one entry here and in tools/copy/en.mjs.
 const PRODUCTS = [
+  { id: 'cdl', name: 'RigReady CDL' },
   { id: 'veynod', name: 'Veynod' },
   { id: 'answerprint', name: 'Answerprint' },
   { id: 'sheetos', name: 'SheetOS' },
@@ -37,6 +39,130 @@ const indent = (str, n) =>
 const attr = (s) => s.replace(/&amp;/g, '&').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const url = (file) => `${SITE}/${file === 'index.html' ? '' : file}`;
 
+/* ---------- Tactile 3D-lit Squircle App Tiles (notbor.ing/works gallery) ---------- */
+
+function tileArtSvg(id) {
+  switch (id) {
+    case 'cdl':
+      return `<svg viewBox="0 0 320 320" aria-hidden="true">
+        <defs>
+          <linearGradient id="cdl-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0E1729"/>
+            <stop offset="55%" stop-color="#1A367D"/>
+            <stop offset="100%" stop-color="#2351C4"/>
+          </linearGradient>
+          <linearGradient id="cdl-rim" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.35"/>
+          </linearGradient>
+        </defs>
+        <rect x="16" y="16" width="288" height="288" rx="74" fill="url(#cdl-bg)"/>
+        <rect x="17" y="17" width="286" height="286" rx="73" fill="none" stroke="url(#cdl-rim)" stroke-width="2.5"/>
+        <circle cx="160" cy="146" r="88" fill="#0B1220" stroke="#60A5FA" stroke-width="7"/>
+        <path d="M 96 198 A 78 78 0 1 1 224 198" fill="none" stroke="#CBD5E1" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="4 11"/>
+        <path d="M 88 168 A 76 76 0 0 1 116 86" fill="none" stroke="#EF4444" stroke-width="8" stroke-linecap="round"/>
+        <path d="M 172 71 A 76 76 0 0 1 232 167" fill="none" stroke="#22C55E" stroke-width="8" stroke-linecap="round"/>
+        <line x1="160" y1="146" x2="209" y2="109" stroke="#22C55E" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="160" cy="146" r="13" fill="#F8FAFC" stroke="#0B1220" stroke-width="4"/>
+        <rect x="84" y="198" width="152" height="48" rx="14" fill="#2563EB" stroke="#FACC15" stroke-width="4.5"/>
+        <text x="160" y="232" text-anchor="middle" fill="#FFFFFF" font-family="Archivo, sans-serif" font-size="31" font-weight="900" letter-spacing="2.5">CDL</text>
+      </svg>`;
+
+    case 'veynod':
+      return `<svg viewBox="0 0 320 320" aria-hidden="true">
+        <defs>
+          <linearGradient id="vn-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#11161D"/>
+            <stop offset="100%" stop-color="#222C3A"/>
+          </linearGradient>
+        </defs>
+        <rect x="16" y="16" width="288" height="288" rx="74" fill="url(#vn-bg)"/>
+        <rect x="17" y="17" width="286" height="286" rx="73" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+        <rect x="64" y="72" width="192" height="176" rx="26" fill="#0B0F14" stroke="#3B495C" stroke-width="2.5"/>
+        <line x1="112" y1="118" x2="204" y2="160" stroke="#7E92A8" stroke-width="3.5"/>
+        <line x1="112" y1="202" x2="204" y2="160" stroke="#7E92A8" stroke-width="3.5"/>
+        <line x1="112" y1="160" x2="204" y2="160" stroke="#FF54B4" stroke-width="4"/>
+        <rect x="84" y="102" width="44" height="30" rx="8" fill="#1C2532" stroke="#90A4BA" stroke-width="2.5"/>
+        <rect x="84" y="145" width="44" height="30" rx="8" fill="#1C2532" stroke="#DDE6EA" stroke-width="2.5"/>
+        <rect x="84" y="188" width="44" height="30" rx="8" fill="#1C2532" stroke="#90A4BA" stroke-width="2.5"/>
+        <circle cx="208" cy="160" r="24" fill="#FF54B4" fill-opacity="0.2" stroke="#FF54B4" stroke-width="3.5"/>
+        <circle cx="208" cy="160" r="10" fill="#FF54B4"/>
+      </svg>`;
+
+    case 'answerprint':
+      return `<svg viewBox="0 0 320 320" aria-hidden="true">
+        <defs>
+          <linearGradient id="ap-bg" x1="0" y1="0" x2="0.9" y2="1">
+            <stop offset="0%" stop-color="#F7FAFA"/>
+            <stop offset="100%" stop-color="#D5E3E8"/>
+          </linearGradient>
+        </defs>
+        <rect x="16" y="16" width="288" height="288" rx="74" fill="url(#ap-bg)"/>
+        <rect x="17" y="17" width="286" height="286" rx="73" fill="none" stroke="#0A0F14" stroke-opacity="0.14" stroke-width="2"/>
+        <rect x="66" y="72" width="188" height="176" rx="24" fill="#FFFFFF" stroke="#0A0F14" stroke-opacity="0.16" stroke-width="2"/>
+        <rect x="88" y="100" width="108" height="12" rx="6" fill="#0A0F14"/>
+        <circle cx="222" cy="106" r="7" fill="#C4117C"/>
+        <rect x="88" y="128" width="124" height="12" rx="6" fill="#0A0F14"/>
+        <circle cx="222" cy="134" r="7" fill="#C4117C"/>
+        <rect x="88" y="156" width="84" height="12" rx="6" fill="#9BB0BC"/>
+        <circle cx="222" cy="162" r="6" fill="none" stroke="#8795A0" stroke-width="2.5"/>
+        <rect x="88" y="184" width="116" height="12" rx="6" fill="#0A0F14"/>
+        <circle cx="222" cy="190" r="7" fill="#C4117C"/>
+        <rect x="88" y="214" width="140" height="8" rx="4" fill="#C4117C" fill-opacity="0.22"/>
+      </svg>`;
+
+    case 'sheetos':
+      return `<svg viewBox="0 0 320 320" aria-hidden="true">
+        <defs>
+          <linearGradient id="sh-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1C2630"/>
+            <stop offset="100%" stop-color="#354759"/>
+          </linearGradient>
+        </defs>
+        <rect x="16" y="16" width="288" height="288" rx="74" fill="url(#sh-bg)"/>
+        <rect x="17" y="17" width="286" height="286" rx="73" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
+        <path d="M 74 196 A 126 126 0 0 1 246 196 L 210 226 A 76 76 0 0 0 110 226 Z" fill="#38BDF8" fill-opacity="0.18" stroke="#7DD3FC" stroke-width="4" stroke-linejoin="round"/>
+        <line x1="160" y1="84" x2="160" y2="236" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 6"/>
+        <rect x="122" y="88" width="76" height="32" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
+        <text x="160" y="110" text-anchor="middle" fill="#E0F2FE" font-family="Chivo Mono, monospace" font-size="17" font-weight="700">DXF</text>
+      </svg>`;
+
+    case 'realark':
+      return `<svg viewBox="0 0 320 320" aria-hidden="true">
+        <defs>
+          <linearGradient id="rk-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1A1F26"/>
+            <stop offset="100%" stop-color="#2E3744"/>
+          </linearGradient>
+        </defs>
+        <rect x="16" y="16" width="288" height="288" rx="74" fill="url(#rk-bg)"/>
+        <rect x="17" y="17" width="286" height="286" rx="73" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+        <path d="M 74 96 L 74 74 L 96 74 M 224 74 L 246 74 L 246 96 M 246 224 L 246 246 L 224 246 M 96 246 L 74 246 L 74 224" fill="none" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="160,84 226,124 226,198 160,238 94,198 94,124" fill="#DDE6EA" fill-opacity="0.12" stroke="#DDE6EA" stroke-width="3.5" stroke-linejoin="round"/>
+        <polygon points="160,84 226,124 160,162" fill="#FF54B4" fill-opacity="0.28"/>
+        <line x1="160" y1="84" x2="160" y2="238" stroke="#DDE6EA" stroke-width="2.5"/>
+        <line x1="94" y1="124" x2="160" y2="162" stroke="#DDE6EA" stroke-width="2.5"/>
+        <line x1="226" y1="124" x2="160" y2="162" stroke="#DDE6EA" stroke-width="2.5"/>
+      </svg>`;
+
+    case 'serendipity':
+    default:
+      return `<svg viewBox="0 0 320 320" aria-hidden="true">
+        <defs>
+          <linearGradient id="sr-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1A1224"/>
+            <stop offset="100%" stop-color="#351F47"/>
+          </linearGradient>
+        </defs>
+        <rect x="16" y="16" width="288" height="288" rx="74" fill="url(#sr-bg)"/>
+        <rect x="17" y="17" width="286" height="286" rx="73" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="2"/>
+        <circle cx="134" cy="160" r="56" fill="none" stroke="#FDE68A" stroke-width="4" stroke-opacity="0.85"/>
+        <circle cx="186" cy="160" r="56" fill="none" stroke="#FF54B4" stroke-width="4" stroke-opacity="0.9"/>
+        <circle cx="160" cy="160" r="11" fill="#FFFFFF"/>
+      </svg>`;
+  }
+}
+
 /* ---------- Head: theme, metadata ---------- */
 
 const THEME_BOOT =
@@ -50,10 +176,10 @@ function buildJsonLd(C, kind) {
       '@type': 'SoftwareApplication',
       '@id': `${SITE}/products.html#${prod.id}`,
       name: prod.name,
-      applicationCategory: 'BusinessApplication',
-      operatingSystem: prod.id === 'sheetos' ? 'Android, Windows' : 'Web',
+      applicationCategory: prod.id === 'cdl' ? 'EducationalApplication' : 'BusinessApplication',
+      operatingSystem: entry.platforms || 'Web',
       url: entry.links[0][1],
-      description: entry.lead,
+      description: entry.lead.replace(/&rsquo;/g, "'").replace(/&amp;/g, '&'),
       publisher: { '@id': orgId },
     };
   });
@@ -77,6 +203,7 @@ function buildJsonLd(C, kind) {
     },
     sameAs: [
       'https://github.com/MuadibUsul/mosiken',
+      'https://cdl.mosiken.org',
       'https://answerprint.dev',
       'https://veynod.com',
       'https://sushiheng.com',
@@ -101,7 +228,7 @@ function buildJsonLd(C, kind) {
           '@type': 'CollectionPage',
           '@id': `${SITE}/products.html#webpage`,
           url: `${SITE}/products.html`,
-          name: C.productsPage.title,
+          name: C.productsPage.title.replace(/&amp;/g, '&'),
           description: C.productsPage.description,
           isPartOf: { '@id': `${SITE}/#website` },
           about: { '@id': orgId },
@@ -331,7 +458,7 @@ ${indent(title, 8)}
 ${PRODUCTS.map(
   (p) => `            <li>
               <a class="row" href="products.html#${p.id}">
-                <span class="row__status status status--${C.products[p.id].status}">${C.products[p.id].full}</span>
+                <span class="row__status status status--${C.products[p.id].status}">${C.products[p.id].full} · ${C.products[p.id].host}</span>
                 <span class="row__name">${p.name}</span>
                 <span class="row__foot">
                   <span class="row__cat label">${C.products[p.id].category}</span>
@@ -368,73 +495,126 @@ ${indent(connect(C), 2)}
 </main>`;
 }
 
-function productEntry(C, p) {
+/* ---------- Works Gallery Page (notbor.ing/works 3-Column Tactile Architecture) ---------- */
+
+function workCard(C, p) {
   const T = C.products[p.id];
-  const links = T.links.length
-    ? `\n        <p class="links">\n${T.links
-        .map(
-          ([label, href]) =>
-            `          <a class="link" href="${href}" rel="noopener">${label} <span class="i i--out" aria-hidden="true"></span></a>`,
-        )
-        .join('\n')}\n        </p>`
-    : '';
+  const isLive = T.links.length > 0;
+  const hostBadge = isLive ? `${T.sku} · ${T.host} ↗` : `${T.sku} · ${T.full}`;
   return `
-<article class="product" id="${p.id}" aria-labelledby="${p.id}-name">
-  <div class="wrap">
-    <header class="product__head">
-      <div class="product__meta">
-        <p class="label">${T.category}</p>
-        <p class="status status--${T.status}">${T.full}</p>
+<article class="work-card" data-shelf="${T.shelf}" data-work-item="${p.id}">
+  <a class="work-card__hit" href="#${p.id}" data-open-work="${p.id}" aria-label="${attr(`${p.name} — ${T.tagline}`)}">
+    <div class="work-card__art">
+${indent(tileArtSvg(p.id), 6)}
+    </div>
+    <div class="work-card__meta">
+      <h2 class="work-card__title">${p.name}</h2>
+      <p class="work-card__tagline">${T.tagline}</p>
+      <p class="work-card__sku${isLive ? ' is-live' : ''}">${hostBadge}</p>
+    </div>
+  </a>
+</article>`;
+}
+
+function workSpecPanel(C, p) {
+  const T = C.products[p.id];
+  const primaryHref = T.links.length > 0 ? T.links[0][1] : '';
+  const primaryLabel = T.links.length > 0 ? `Open ${T.links[0][0]}` : T.full;
+  const secondaryLinks =
+    T.links.length > 1
+      ? T.links
+          .slice(1)
+          .map(
+            ([label, href]) =>
+              `<a class="link" href="${href}" target="_blank" rel="noopener">${label} <span class="i i--out" aria-hidden="true"></span></a>`,
+          )
+          .join('\n            ')
+      : '';
+
+  return `
+<section class="work-spec" id="${p.id}" data-work-spec="${p.id}" aria-labelledby="${p.id}-spec-title">
+  <div class="work-spec__card">
+    <header class="work-spec__head">
+      <div>
+        <div class="work-spec__eyebrow">
+          <span class="mono">${T.sku} · ${T.host}</span>
+          <span class="status status--${T.status}">${T.full}</span>
+        </div>
+        <h3 class="work-spec__title" id="${p.id}-spec-title">${p.name}</h3>
       </div>
-      <h2 class="product__name" id="${p.id}-name" style="--n:${p.name.length}">${p.name}</h2>
+      <button class="work-spec__close mono" type="button" data-close-work aria-label="Close details">Close ×</button>
     </header>
-    <div class="product__show">
+
+    <div class="work-spec__stage">
       <div class="stage" data-scene="${p.id}" data-beats="#${p.id}-steps" role="img" aria-label="${attr(T.alt)}"></div>
       <ol class="beats" id="${p.id}-steps">
 ${T.beats.map((b) => `        <li>${b}</li>`).join('\n')}
       </ol>
     </div>
-    <div class="product__grid">
+
+    <div class="work-spec__body">
       <p class="lead">${T.lead}</p>
-      <div class="product__body">
-        <div class="prose">
-          <p>${T.body}</p>
-        </div>
-        <ul class="tags" aria-label="${C.ui.keywords}">
-${T.tags.map((t) => `          <li>${t}</li>`).join('\n')}
-        </ul>${links}
+      <div class="prose">
+        <p>${T.body}</p>
+      </div>
+      <ul class="tags" aria-label="${C.ui.keywords}">
+${T.tags.map((t) => `        <li>${t}</li>`).join('\n')}
+      </ul>
+      <div class="work-spec__actions">
+        ${
+          primaryHref
+            ? `<a class="btn" href="${primaryHref}" target="_blank" rel="noopener">${primaryLabel} <span class="i i--out" aria-hidden="true"></span></a>`
+            : `<span class="btn btn--ghost" aria-disabled="true">${primaryLabel}</span>`
+        }
+        ${secondaryLinks}
       </div>
     </div>
   </div>
-</article>`;
+</section>`;
 }
 
 function products(C) {
   const P = C.productsPage;
+  const shipped = PRODUCTS.filter((p) => C.products[p.id].shelf === 'apps');
+  const labs = PRODUCTS.filter((p) => C.products[p.id].shelf === 'labs');
+
   return `
-<main id="main">
-  <header class="page-head">
-    <div class="wrap sheet">
-      <p class="label sheet__margin">${P.label}</p>
-      <div class="sheet__main">
-        <h1 class="page-head__title">${P.heading}</h1>
-        <p class="lead">${P.lead}</p>
-        <p class="soft">${P.note}</p>
-        <nav class="jump" aria-label="${C.ui.jumpLabel}">
-${PRODUCTS.map(
-  (p) => `          <a href="#${p.id}">
-            <span class="jump__name">${p.name}</span>
-            <span class="status status--${C.products[p.id].status}">${C.products[p.id].full}</span>
-          </a>`,
-).join('\n')}
-        </nav>
-      </div>
+<main id="main" class="works-main">
+  <header class="works-hero">
+    <div class="wrap works-hero__in">
+      <p class="mono works-hero__eyebrow">${P.label}</p>
+      <h1 class="works-hero__title">${P.heading}</h1>
+      <p class="works-hero__sub">${P.lead}</p>
+      <nav class="works-filter mono" aria-label="${C.ui.jumpLabel}" data-works-filter>
+        <button class="is-active" type="button" data-filter="all">All (${PRODUCTS.length})</button>
+        <button type="button" data-filter="apps">Shipped Apps (${shipped.length})</button>
+        <button type="button" data-filter="labs">Labs (${labs.length})</button>
+      </nav>
     </div>
   </header>
 
-  <hr class="rule">
+  <!-- Shelf 1: Shipped *.mosiken.org Apps & Platforms -->
+  <section class="works-shelf" data-shelf-group="apps" aria-label="Shipped Apps and Platforms">
+    <div class="works-container">
+      <div class="works-grid">
+${shipped.map((p) => indent(workCard(C, p), 8)).join('\n')}
+      </div>
+    </div>
+  </section>
 
-${PRODUCTS.map((p) => indent(productEntry(C, p), 2)).join('\n\n')}
+  <!-- Shelf 2: Labs & Prototypes (separated by pure gallery whitespace like notbor.ing/works) -->
+  <section class="works-shelf works-shelf--spaced" data-shelf-group="labs" aria-label="Labs and Prototypes">
+    <div class="works-container">
+      <div class="works-grid">
+${labs.map((p) => indent(workCard(C, p), 8)).join('\n')}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive & Crawlable Product Spec Sheets (opens as tactile overlay on click or #hash) -->
+  <div class="work-specs" data-work-specs>
+${PRODUCTS.map((p) => indent(workSpecPanel(C, p), 4)).join('\n')}
+  </div>
 
 ${indent(connect(C), 2)}
 </main>`;
@@ -676,6 +856,21 @@ for (const file of PAGES) {
   };
   write(file, documentFor(en, p, BUILD[file](en)));
 }
+
+// Mirror products.html to works.html so both /products and /works resolve directly on GitHub Pages
+write(
+  'works.html',
+  documentFor(
+    en,
+    {
+      file: 'products.html',
+      assets: '',
+      links: '',
+      ...META['products.html'](en),
+    },
+    BUILD['products.html'](en),
+  ),
+);
 
 const p404 = {
   file: '404.html',

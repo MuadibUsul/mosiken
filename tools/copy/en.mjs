@@ -17,7 +17,7 @@ export default {
     navLabel: 'Primary',
     footerNavLabel: 'Footer',
     home: 'Home',
-    products: 'Products',
+    products: 'Works',
     about: 'About',
     contact: 'Contact',
     privacy: 'Privacy',
@@ -35,8 +35,8 @@ export default {
     scroll: 'Scroll',
     copy: 'Copy address',
     keywords: 'Keywords',
-    jumpLabel: 'Products on this page',
-    visit: 'Visit site',
+    jumpLabel: 'Works directory filter',
+    visit: 'Open app',
   },
 
   connect: {
@@ -47,38 +47,62 @@ export default {
 
   home: {
     title: 'Mosiken LLC | Software &amp; Mobile App Development',
-    description: 'Mosiken LLC is an independent software company registered in Wyoming, USA, focused on software and mobile application development.',
+    description: 'Mosiken LLC is an independent software company registered in Wyoming, USA, focused on software and mobile application development across *.mosiken.org and dedicated platforms.',
     eyebrow: 'Independent software company · Registered in Wyoming, USA',
-    // [word, accent] — one line per entry
     hero: [[['Build', false]], [['What', false], ['Comes', false]], [['Next.', true]]],
     heroLabel: 'Build What Comes Next.',
-    sub: 'Mosiken LLC designs, develops, and maintains software and mobile applications across web, desktop, and mobile platforms.',
-    primary: 'Products',
+    sub: 'Mosiken LLC designs, develops, and maintains proprietary software and mobile applications across web, desktop, iOS, and Android platforms.',
+    primary: 'Explore Works',
     secondary: 'Contact',
     introLabel: 'Company',
     introTitle: 'Software built for clarity and reliability.',
     intro: 'Mosiken LLC is an independent software company registered in Wyoming, USA. Our work focuses on software and mobile app development — from application architecture and interface design to implementation and ongoing maintenance.',
     portfolioLabel: 'Focus',
-    portfolioTitle: 'Software and mobile app development.',
-    portfolio: 'We build proprietary web, desktop, and mobile software designed for straightforward operation, maintainable engineering, and dependable everyday use.',
-    portfolioLink: 'Products &amp; updates',
-    productsLabel: 'Products',
+    portfolioTitle: 'Focused apps under one standard.',
+    portfolio: 'We ship focused mobile apps and engineering platforms across *.mosiken.org subdomains and dedicated properties — built for instant clarity, offline dependability, and everyday utility.',
+    portfolioLink: 'Browse all works',
+    productsLabel: 'Works',
     missionLabel: 'Purpose',
     mission: 'To design and deliver dependable software and mobile applications with clear interfaces and sound engineering.',
     aboutLink: 'About Mosiken LLC',
   },
 
   productsPage: {
-    title: 'Products | Mosiken LLC',
-    description: 'The software products Mosiken LLC designs, develops, and maintains, each labelled with the stage it is at today.',
-    label: 'Products',
-    heading: 'Five products, one standard.',
-    lead: 'Mosiken LLC designs, develops, and maintains proprietary software across web, desktop, and mobile platforms.',
-    note: 'Products are at different stages. Each one is labelled with the stage it is at today.',
+    title: 'Works &amp; Apps | Mosiken LLC',
+    description: 'Apps, mobile tools, and engineering software built by Mosiken LLC across *.mosiken.org subdomains, iOS, Android, Windows, and the web.',
+    label: 'Mosiken Works · *.mosiken.org',
+    heading: "Let&rsquo;s <em>Build.</em>",
+    lead: 'Focused mobile apps and software tools shipped on *.mosiken.org and dedicated domains. Tap any tile to inspect its live diagram or launch.',
+    note: 'Shipped apps sit on the top shelf; upcoming *.mosiken.org releases sit in Labs below.',
   },
 
   products: {
+    cdl: {
+      sku: 'APPx004',
+      shelf: 'apps',
+      host: 'cdl.mosiken.org',
+      tagline: 'U.S. CDL EXAM &amp; AIR BRAKES',
+      platforms: 'Web, Android, iOS, iPadOS',
+      category: 'Commercial driver licensing &amp; safety',
+      status: 'live',
+      full: 'Available · Web, Android &amp; iOS',
+      lead: 'RigReady CDL is an all-50-state U.S. Commercial Driver&rsquo;s License exam prep app, dual-air PSI simulator, and 18-point Pre-Trip trainer.',
+      body: 'Covers Class A, B, and C permits plus HazMat, Tanker, Doubles/Triples, Passenger, and School Bus endorsements across 1,101 49 CFR-verified short-form questions, 722 instructional 16:9 safety diagrams, a 4-stage Ebbinghaus forgetting-curve Mistake Book, offline English voice callouts, and 6-language term helpers.',
+      tags: ['49 CFR verified', '722 safety diagrams', 'Ebbinghaus curve', 'Web · Android · iOS'],
+      beats: ['49 CFR short-form bank', 'Dual-air PSI check', 'Ebbinghaus mistake curve', 'DMV pass readiness'],
+      alt: 'Animated diagram: an air-brake PSI gauge builds to 125 PSI cut-out, tests the 60 PSI low-air alarm, and advances missed questions across a 4-stage Ebbinghaus memory curve.',
+      links: [
+        ['cdl.mosiken.org', 'https://cdl.mosiken.org'],
+        ['Privacy', 'https://cdl.mosiken.org/privacy/'],
+        ['Support &amp; .GOV Sources', 'https://cdl.mosiken.org/support/'],
+      ],
+    },
     veynod: {
+      sku: 'APPx001',
+      shelf: 'apps',
+      host: 'veynod.com',
+      tagline: 'AI AGENT CONTROL PLANE',
+      platforms: 'Web',
       category: 'AI agent coordination',
       status: 'live',
       full: 'Available',
@@ -90,6 +114,11 @@ export default {
       links: [['veynod.com', 'https://veynod.com']],
     },
     answerprint: {
+      sku: 'APPx002',
+      shelf: 'apps',
+      host: 'answerprint.dev',
+      tagline: 'LLM ANSWER OBSERVABILITY',
+      platforms: 'Web',
       category: 'AI answer visibility research',
       status: 'live',
       full: 'Available',
@@ -106,6 +135,11 @@ export default {
       ],
     },
     sheetos: {
+      sku: 'APPx003',
+      shelf: 'apps',
+      host: 'sushiheng.com',
+      tagline: 'SHEET-METAL DXF UNFOLDING',
+      platforms: 'Android, Windows',
       category: 'Sheet-metal engineering and fabrication',
       status: 'live',
       full: 'Available · Android and Windows',
@@ -117,6 +151,11 @@ export default {
       links: [['sushiheng.com', 'https://sushiheng.com']],
     },
     realark: {
+      sku: 'LABx001',
+      shelf: 'labs',
+      host: 'realark.mosiken.org',
+      tagline: 'PHOTOS TO 3D PRINT',
+      platforms: 'iOS, Android, Web',
       category: 'Photogrammetry to 3D printing',
       status: 'dev',
       full: 'In development',
@@ -128,6 +167,11 @@ export default {
       links: [],
     },
     serendipity: {
+      sku: 'LABx002',
+      shelf: 'labs',
+      host: 'serendip.mosiken.org',
+      tagline: 'VOICE-AGENT BLIND DATES',
+      platforms: 'iOS, Android',
       category: 'AI-native social discovery',
       status: 'research',
       full: 'Prototype',
@@ -148,10 +192,10 @@ export default {
     lead: 'Mosiken LLC is an independent software company registered in Wyoming, USA, focused on software and mobile application development.',
     companyLabel: 'Company',
     company: [
-      '<strong>Mosiken LLC is an independent software company registered in Wyoming, USA.</strong> We design, engineer, and maintain software and mobile applications across web, desktop, and mobile platforms — including <a class="link" href="https://veynod.com" rel="noopener">Veynod</a>, <a class="link" href="https://answerprint.dev" rel="noopener">Answerprint</a>, and <a class="link" href="https://sushiheng.com" rel="noopener">SheetOS</a>.',
-      'Our work covers product definition, interface design, application engineering, testing, and ongoing maintenance, with an emphasis on practical utility and reliable performance.',
+      '<strong>Mosiken LLC is an independent software company registered in Wyoming, USA.</strong> We design, engineer, and maintain software and mobile applications across web, desktop, and mobile platforms — including <a class="link" href="https://cdl.mosiken.org" rel="noopener">RigReady CDL</a>, <a class="link" href="https://veynod.com" rel="noopener">Veynod</a>, <a class="link" href="https://answerprint.dev" rel="noopener">Answerprint</a>, and <a class="link" href="https://sushiheng.com" rel="noopener">SheetOS</a>.',
+      'Our mobile apps and tools ship across dedicated domains and <strong>*.mosiken.org</strong> subdomains, covering product definition, interface design, application engineering, regulatory verification, and ongoing maintenance.',
     ],
-    portfolioLink: 'View products page',
+    portfolioLink: 'View works directory',
     missionLabel: 'Mission',
     visionLabel: 'Standards',
     vision: 'Clear user interfaces, maintainable software architecture, predictable performance, and responsible data practices.',
@@ -169,7 +213,7 @@ export default {
       industry: 'Business',
       industryValue: 'Software and mobile app development',
       platforms: 'Platforms',
-      platformsValue: 'Web, desktop, and mobile applications',
+      platformsValue: 'Web, iOS, iPadOS, Android, and Windows applications',
       web: 'Website',
       contact: 'Contact',
     },
@@ -204,7 +248,7 @@ export default {
       [
         'Controller &amp; Scope',
         [
-          '<strong>Mosiken LLC</strong> is the data controller for <strong>mosiken.org</strong> and software and mobile applications published by Mosiken LLC (Wyoming Filing ID: 2026-002137028; Registered Office: 30 N Gould St Ste R, Sheridan, WY 82801, USA).',
+          '<strong>Mosiken LLC</strong> is the data controller for <strong>mosiken.org</strong>, all <strong>*.mosiken.org</strong> application subdomains, and software and mobile applications published by Mosiken LLC (Wyoming Filing ID: 2026-002137028; Registered Office: 30 N Gould St Ste R, Sheridan, WY 82801, USA).',
           'For privacy inquiries or data requests, contact Mosiken LLC at <a class="link" href="mailto:contact@mosiken.org">contact@mosiken.org</a>.',
         ],
       ],
@@ -213,7 +257,7 @@ export default {
         [
           '<strong>Account &amp; Contact Data:</strong> When you create an account, purchase a license or subscription, or contact us, we collect the contact details, account settings, and correspondence you provide, such as your name and email address.',
           '<strong>Billing &amp; Transaction Metadata:</strong> Direct website purchases and subscriptions are processed by our online reseller and Merchant of Record, <strong>Paddle.com</strong>. Mobile in-app purchases may be processed through the Apple App Store or Google Play. Mosiken LLC receives transaction confirmation, license status, and billing metadata, and does not collect or store full payment card numbers.',
-          '<strong>Application, Diagnostic &amp; Cookies/Storage Data:</strong> Where applicable, we process user-provided inputs, application preferences, and minimal diagnostic and security logs solely to operate, secure, and support our software. Our website uses essential browser storage (such as theme preferences) and, during checkout, Paddle may use strictly necessary cookies or storage to process orders and prevent fraud.',
+          '<strong>Application, Diagnostic &amp; Cookies/Storage Data:</strong> Where applicable, we process user-provided inputs, application preferences, and minimal diagnostic and security logs solely to operate, secure, and support our software. Our website and offline study apps use essential local browser storage (such as theme preferences and on-device study progress) and, during checkout, Paddle may use strictly necessary cookies or storage to process orders and prevent fraud.',
         ],
       ],
       [
@@ -244,7 +288,7 @@ export default {
       [
         'Agreement &amp; Entity',
         [
-          'These Terms of Service govern access to <strong>mosiken.org</strong> and any web, desktop, or mobile software applications published by <strong>Mosiken LLC</strong>, a Wyoming limited liability company (Wyoming Filing ID: 2026-002137028; Registered Office: 30 N Gould St Ste R, Sheridan, WY 82801, USA).',
+          'These Terms of Service govern access to <strong>mosiken.org</strong>, all <strong>*.mosiken.org</strong> subdomains, and any web, desktop, or mobile software applications published by <strong>Mosiken LLC</strong>, a Wyoming limited liability company (Wyoming Filing ID: 2026-002137028; Registered Office: 30 N Gould St Ste R, Sheridan, WY 82801, USA).',
         ],
       ],
       [
@@ -259,7 +303,7 @@ export default {
         'License, Acceptable Use &amp; Product Disclaimers',
         [
           'Subject to these Terms and applicable fees, Mosiken LLC grants you a limited, non-exclusive, non-transferable, revocable license to use our software for lawful personal or internal business purposes. You may not reverse-engineer, redistribute, sublicense, or abuse our proprietary software or services, except where applicable law or open-source licenses explicitly permit.',
-          'For engineering, calculation, or CAD-related applications (such as SheetMetal OS), you are solely responsible for independently verifying all dimensions, tolerances, materials, and outputs before fabrication or production use.',
+          'For engineering, licensing-exam, calculation, or CAD-related applications (such as RigReady CDL and SheetMetal OS), you are solely responsible for independently verifying all official regulations, dimensions, tolerances, materials, and outputs before road operation, examination, or fabrication use.',
         ],
       ],
       [
@@ -290,7 +334,7 @@ export default {
         '30-Day Money-Back Guarantee',
         [
           'For direct website purchases and subscriptions processed through Paddle, we offer a <strong>30-day money-back guarantee</strong> from the date of purchase.',
-          'To request a refund or manage your order, please submit your request directly through Paddle at <a class="link" href="https://paddle.net" target="_blank" rel="noopener noreferrer">https://paddle.net</a>, or email <a class="link" href="mailto:contact@mosiken.org">contact@mosiken.org</a> with your order reference if you need assistance.',
+          'To request a refund or manage your order, please submit your request directly through Paddle at <a class="link" rel="noopener noreferrer" target="_blank" href="https://paddle.net">https://paddle.net</a>, or email <a class="link" href="mailto:contact@mosiken.org">contact@mosiken.org</a> with your order reference if you need assistance.',
         ],
       ],
       [
@@ -315,12 +359,12 @@ export default {
     heading: 'No story here.',
     lead: 'This page is not on the chart. It may have moved, or it may never have existed.',
     home: 'Back to home',
-    products: 'Products',
+    products: 'Works',
   },
 
   social: {
     title: 'Mosiken LLC — Software &amp; Mobile App Development',
-    description: 'Mosiken LLC is an independent software company registered in Wyoming, USA, focused on software and mobile application development.',
+    description: 'Mosiken LLC is an independent software company registered in Wyoming, USA, shipping focused mobile and web apps across *.mosiken.org.',
   },
 
   org: {

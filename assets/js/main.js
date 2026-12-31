@@ -364,12 +364,91 @@ function field() {
     });
 }
 
+/* ---------- Works gallery filters & spec overlay ---------- */
+
+function worksGallery() {
+  const filterNav = $('[data-works-filter]');
+  if (filterNav) {
+    const buttons = $$('button[data-filter]', filterNav);
+    const groups = $$('[data-shelf-group]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.filter;
+        buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+        groups.forEach((grp) => {
+          const match = mode === 'all' || grp.dataset.shelfGroup === mode;
+          grp.hidden = !match;
+          if (mode !== 'all') grp.classList.remove('works-shelf--spaced');
+          else if (grp.dataset.shelfGroup === 'labs') grp.classList.add('works-shelf--spaced');
+        });
+      });
+    });
+  }
+
+  const specsWrap = $('[data-work-specs]');
+  if (!specsWrap) return;
+  const specs = $$('[data-work-spec]', specsWrap);
+
+  const closeAll = (clearHash = true) => {
+    specs.forEach((s) => s.classList.remove('is-open'));
+    document.body.style.overflow = '';
+    if (clearHash && location.hash) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  };
+
+  const openWork = (id, pushHash = true) => {
+    const panel = specs.find((s) => s.dataset.workSpec === id);
+    if (!panel) return false;
+    specs.forEach((s) => s.classList.toggle('is-open', s === panel));
+    document.body.style.overflow = 'hidden';
+    window.dispatchEvent(new Event('resize'));
+    if (pushHash && location.hash !== `#${id}`) {
+      history.replaceState(null, '', `#${id}`);
+    }
+    return true;
+  };
+
+  $$('[data-open-work]').forEach((trigger) => {
+    trigger.addEventListener('click', (e) => {
+      const id = trigger.dataset.openWork;
+      if (openWork(id, true)) {
+        e.preventDefault();
+      }
+    });
+  });
+
+  $$('[data-close-work]').forEach((btn) => {
+    btn.addEventListener('click', () => closeAll(true));
+  });
+
+  specs.forEach((panel) => {
+    panel.addEventListener('click', (e) => {
+      if (e.target === panel) closeAll(true);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && specs.some((s) => s.classList.contains('is-open'))) {
+      closeAll(true);
+    }
+  });
+
+  const syncFromHash = () => {
+    const id = location.hash.replace(/^#/, '');
+    if (id) openWork(id, false);
+  };
+  window.addEventListener('hashchange', syncFromHash);
+  syncFromHash();
+}
+
 /* ---------- Boot ---------- */
 
 theme();
 header();
 clock();
 scenes();
+worksGallery();
 reveal();
 ink();
 wordmark();

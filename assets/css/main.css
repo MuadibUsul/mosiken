@@ -1587,3 +1587,328 @@ html:not(.js) .index__viewer {
   opacity: 1;
   transition-delay: 0.5s;
 }
+
+
+/* ==========================================================================
+   WORKS GALLERY (notbor.ing/works 3-Column Tactile Squircle Architecture)
+   ========================================================================== */
+
+.works-hero {
+  padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + clamp(3rem, 7vw, 6rem));
+  padding-bottom: clamp(3rem, 6vw, 5.25rem);
+  text-align: center;
+}
+
+.works-hero__in {
+  display: grid;
+  justify-items: center;
+  gap: 1.15rem;
+}
+
+.works-hero__eyebrow {
+  color: var(--ink-soft);
+  letter-spacing: 0.12em;
+}
+
+.works-hero__title {
+  font-size: clamp(3.5rem, 1.4rem + 7.2vw, 7.25rem);
+  font-weight: 850;
+  font-stretch: 76%;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.works-hero__title em {
+  font-style: normal;
+  font-stretch: 118%;
+  color: var(--signal);
+}
+
+.works-hero__sub {
+  max-width: 34rem;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  line-height: 1.48;
+  text-wrap: balance;
+}
+
+.works-filter {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+  padding: 0.35rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.works-filter button {
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  transition: background-color 0.22s, color 0.22s;
+}
+
+.works-filter button:hover {
+  color: var(--ink);
+}
+
+.works-filter button.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.works-container {
+  max-width: 71rem;
+  margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+.works-shelf {
+  padding-bottom: clamp(1rem, 2vw, 2rem);
+}
+
+/* Generous pure whitespace between shelves — signature notbor.ing/works rhythm */
+.works-shelf--spaced {
+  margin-top: clamp(5.5rem, 11vw, 10.5rem);
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 19.5rem));
+  justify-content: center;
+  gap: 3.25rem 2.5rem;
+}
+
+@media (min-width: 38rem) {
+  .works-grid {
+    grid-template-columns: repeat(2, minmax(0, 19.5rem));
+    gap: 3.5rem 2.75rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .works-grid {
+    grid-template-columns: repeat(3, minmax(0, 20rem));
+    gap: 3.75rem 3.75rem;
+  }
+}
+
+/* Card has ZERO container border or background — floating 1:1 squircle object + 3 centered lines */
+.work-card {
+  display: block;
+}
+
+.work-card__hit {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  text-decoration: none;
+  outline-offset: 6px;
+}
+
+.work-card__art {
+  width: 100%;
+  max-width: 20rem;
+  aspect-ratio: 1 / 1;
+  will-change: transform, filter;
+  transform: translate3d(0, 0, 0);
+  filter: drop-shadow(0 24px 34px rgba(10, 15, 20, 0.22));
+  transition: transform 0.42s var(--ease), filter 0.42s var(--ease);
+}
+
+:root[data-theme="dark"] .work-card__art {
+  filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.62));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .work-card__art {
+    filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.62));
+  }
+}
+
+/* Signature -15px vertical float while text stays anchored */
+@media (hover: hover) {
+  .work-card__hit:hover .work-card__art,
+  .work-card__hit:focus-visible .work-card__art {
+    transform: translate3d(0, -15px, 0);
+    filter: drop-shadow(0 36px 46px rgba(10, 15, 20, 0.3));
+  }
+}
+
+.work-card__art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.work-card__meta {
+  display: grid;
+  gap: 0.22rem;
+  margin-top: 1.45rem;
+  width: 100%;
+}
+
+.work-card__title {
+  font-size: 0.875rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+
+.work-card__hit:hover .work-card__title {
+  color: var(--signal);
+}
+
+.work-card__tagline {
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-stretch: 104%;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.84;
+}
+
+.work-card__sku {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  margin-top: 0.12rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+.work-card__sku.is-live::before {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+/* ---------- Interactive Product Spec Drawer / Overlay ---------- */
+
+.js .work-specs .work-spec {
+  display: none;
+}
+
+.js .work-specs .work-spec.is-open {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  background: rgba(6, 9, 12, 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  overflow-y: auto;
+}
+
+.work-spec__card {
+  width: min(100%, 60rem);
+  max-height: 90svh;
+  overflow-y: auto;
+  padding: clamp(1.35rem, 3.2vw, 2.5rem);
+  border: 1px solid var(--rule);
+  border-radius: 1.5rem;
+  background: var(--paper);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.35);
+}
+
+/* Non-JS fallback: readable stacked product sheets below the gallery */
+html:not(.js) .work-specs {
+  max-width: 64rem;
+  margin: 5rem auto 0;
+  padding-inline: var(--gutter);
+  display: grid;
+  gap: 2.5rem;
+}
+
+.work-spec__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.work-spec__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  color: var(--ink-soft);
+}
+
+.work-spec__title {
+  margin-top: 0.35rem;
+  font-size: clamp(2rem, 1.2rem + 3.2vw, 3.5rem);
+  font-weight: 800;
+  font-stretch: 72%;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.work-spec__close {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.work-spec__close:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.work-spec__stage {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.work-spec__stage .stage {
+  aspect-ratio: 16 / 9;
+  border-radius: 0.75rem;
+}
+
+@media (min-width: 52rem) {
+  .work-spec__stage {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: end;
+  }
+}
+
+.work-spec__body {
+  display: grid;
+  gap: 1.15rem;
+  margin-top: 1.5rem;
+}
+
+.work-spec__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.5rem;
+  margin-top: 0.35rem;
+}
