@@ -9,7 +9,7 @@
 
 ## Live Software & Mobile Apps
 
-- [RigReady CDL](https://cdl.mosiken.org): All-50-state U.S. Commercial Driver's License (CDL Class A/B/C & Endorsements) exam preparation app featuring 1,101 49 CFR-verified short-form questions, 722 instructional 16:9 safety diagrams, Ebbinghaus spaced-repetition Mistake Book, In-Cab Air Brake PSI Simulator, 18-Point Pre-Trip verbal trainer, and 6-language helpers across Web, Android, iPhone, and iPad.
+- [CDL Prep 2027 — Free CDL Practice Test](https://cdl.mosiken.org): All-50-state U.S. Commercial Driver's License (CDL Class A/B/C & Endorsements) practice test and permit prep app featuring 1,101 topic-interleaved 49 CFR-verified questions, unique 16:9 safety diagrams, Ebbinghaus spaced-repetition Mistake Book, In-Cab Air Brake PSI Simulator, 18-Point Pre-Trip verbal trainer, and 6-language helpers across Web, Android, iPhone, and iPad.
   - Support & Official .GOV Sources: https://cdl.mosiken.org/support/
   - Privacy Policy: https://cdl.mosiken.org/privacy/
 - [Veynod](https://veynod.com): Shared blackboard and MCP control plane for teams of AI agents with task leases, provenance, and human approval gates.

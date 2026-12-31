@@ -15,14 +15,14 @@ const OUT = resolve(process.argv[2] || ROOT);
 const SITE = 'https://mosiken.org';
 const EMAIL = 'contact@mosiken.org';
 const GYRE = `67°48'N 12°50'E`;
-const ASSET_VER = '20261231';
+const ASSET_VER = '20261231b';
 
 const PAGES = ['index.html', 'products.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html', 'refunds.html'];
 
 // Extensible *.mosiken.org & flagship product roster.
 // To add any future <prefix>.mosiken.org app, add one entry here and in tools/copy/en.mjs.
 const PRODUCTS = [
-  { id: 'cdl', name: 'RigReady CDL' },
+  { id: 'cdl', name: 'CDL Prep 2027' },
   { id: 'veynod', name: 'Veynod' },
   { id: 'answerprint', name: 'Answerprint' },
   { id: 'sheetos', name: 'SheetOS' },
