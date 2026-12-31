@@ -1,7 +1,7 @@
 // MOSIKEN — site behaviour. Everything here is an enhancement:
 // the pages read and navigate fine without it.
 
-import { mountScenes } from './scenes.js';
+import { mountScenes } from './scenes.js?v=20261231';
 
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');

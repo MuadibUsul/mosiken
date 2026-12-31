@@ -15,6 +15,7 @@ const OUT = resolve(process.argv[2] || ROOT);
 const SITE = 'https://mosiken.org';
 const EMAIL = 'contact@mosiken.org';
 const GYRE = `67°48'N 12°50'E`;
+const ASSET_VER = '20261231';
 
 const PAGES = ['index.html', 'products.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html', 'refunds.html'];
 
@@ -288,9 +289,9 @@ ${canonical}
 <link rel="apple-touch-icon" href="${p.assets}assets/img/apple-touch-icon.png">
 <link rel="manifest" href="${p.assets}site.webmanifest">
 <link rel="preload" href="${p.assets}assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${p.assets}assets/css/main.css">
+<link rel="stylesheet" href="${p.assets}assets/css/main.css?v=${ASSET_VER}">
 <script>${THEME_BOOT}</script>
-<script type="module" src="${p.assets}assets/js/main.js"></script>${jsonLd}`;
+<script type="module" src="${p.assets}assets/js/main.js?v=${ASSET_VER}"></script>${jsonLd}`;
 }
 
 /* ---------- Header and footer ---------- */
